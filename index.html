@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Am I allowed to say taste on X?</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    background: Canvas;
+    color: CanvasText;
+  }
+  h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 3rem); text-wrap: balance; }
+  #answer { min-height: 11rem; display: grid; place-items: start center; }
+  button {
+    font: inherit;
+    font-size: 1.25rem;
+    padding: 12px 32px;
+    border: 0;
+    border-radius: 8px;
+    background: CanvasText;
+    color: Canvas;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+  strong { font-size: 9rem; line-height: 1.1; font-weight: 900; text-decoration: underline; }
+</style>
+</head>
+<body>
+<h1>Am I allowed to say taste on X?</h1>
+<div id="answer" role="status"><button type="button">Reveal</button></div>
+<script>
+  document.querySelector("button").addEventListener("click", (event) => {
+    const answer = document.createElement("strong");
+    answer.textContent = "No";
+    event.currentTarget.replaceWith(answer);
+  });
+</script>
+</body>
+</html>

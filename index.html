@@ -23,6 +23,22 @@
     color: CanvasText;
   }
   h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 3rem); text-wrap: balance; }
+  details { width: min(100%, 320px); }
+  summary { cursor: pointer; }
+  label { display: block; margin-top: 16px; text-align: left; font-size: 0.875rem; }
+  input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1rem;
+    border: 1px solid GrayText;
+    border-radius: 8px;
+    background: Canvas;
+    color: CanvasText;
+  }
   #answer { min-height: 11rem; display: grid; place-items: start center; }
   button {
     font: inherit;
@@ -40,6 +56,12 @@
 </head>
 <body>
 <h1>Am I allowed to say taste on X?</h1>
+<details>
+  <summary>Advanced Options</summary>
+  <label>X handle <input type="text" placeholder="@handle" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+  <label>Job title <input type="text" placeholder="Tastemaker" autocomplete="off"></label>
+  <label>Net worth <input type="text" placeholder="$0" inputmode="decimal" autocomplete="off"></label>
+</details>
 <div id="answer" role="status"><button type="button">Reveal</button></div>
 <script>
   document.querySelector("button").addEventListener("click", (event) => {
